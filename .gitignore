@@ -1,0 +1,57 @@
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# VS Code
+.vscode/
+
+# IntelliJ / Android Studio
+.idea/
+*.iml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# --- Docker / local env ---
+.env
+*.env
+
+# --- Flutter / Dart ---
+.dart_tool/
+.packages
+.pub/
+build/
+
+# Flutter web build output inside this repo
+frontend/frontend/build/
+frontend/frontend/.dart_tool/
+frontend/frontend/.flutter-plugins
+frontend/frontend/.flutter-plugins-dependencies
+frontend/frontend/.packages
+frontend/frontend/.pub-cache/
+
+# Optional: platform/build artifacts
+frontend/frontend/android/
+frontend/frontend/ios/
+frontend/frontend/linux/
+frontend/frontend/macos/
+frontend/frontend/windows/
+
+# Logs
+*.log

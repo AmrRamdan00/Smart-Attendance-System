@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  # ----------------------------------------
+  # 1. Database Service (PostgreSQL)
+  # ----------------------------------------
+  db:
+    # Using Alpine to keep the container lightweight
+    image: postgres:15-alpine
+    container_name: attendance_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: adminpassword
+      POSTGRES_DB: attendance_system
+    ports:
+      - "5432:5432"
+    networks:
+      - attendance_net
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  # ----------------------------------------
+  # 2. Back-End Service (Python / FastAPI)
+  # ----------------------------------------
+  backend:
+    build: 
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: attendance_backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Pass the database connection URL to the backend
+      DATABASE_URL: postgresql://admin:adminpassword@db:5432/attendance_system
+      # Enable admin bootstrap endpoints by setting this token.
+      # For production, remove/disable or lock this down behind a private network.
+      ADMIN_BOOTSTRAP_TOKEN: dev-bootstrap-token
+      # Optional: set allowed origins instead of "*" (comma-separated).
+      # CORS_ALLOW_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    networks:
+      - attendance_net
+    # Fulfills Requirement #4: Database must start before backend
+    depends_on:
+      - db
+
+  # ----------------------------------------
+  # 3. Front-End Service (Flutter Web)
+  # ----------------------------------------
+  frontend:
+    build: 
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: attendance_frontend
+    ports:
+      - "8080:80"
+    networks:
+      - attendance_net
+    depends_on:
+      - backend
+
+# Fulfills Requirement #5: Shared custom Docker network
+networks:
+  attendance_net:
+    driver: bridge
+
+# Fulfills Requirement #3: Data persistence across restarts
+volumes:
+  db_data:

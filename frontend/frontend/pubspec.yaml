@@ -1,0 +1,43 @@
+name: frontend
+description: "Smart Attendance System - Flutter Web Front-End"
+publish_to: "none"
+
+version: 1.0.0+1
+
+# -------------------------------------------------------------------
+# THE VERSION FIX: This allows Docker's Flutter 3.19.0 to compile it
+# -------------------------------------------------------------------
+environment:
+  sdk: ">=3.3.0 <5.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  provider: ^6.1.2
+
+  # For making API calls to your Python/FastAPI back-end
+  http: ^1.2.0
+
+  # For the camera-based QR code scanner (web compatible)
+  mobile_scanner: 4.0.1
+
+  # Standard UI icons
+  cupertino_icons: ^1.0.6
+  qr_flutter: ^4.1.0
+  
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+
+  # If you add custom assets or images later (like university logos),
+  # you will uncomment and list them here:
+  # assets:
+  #   - assets/images/
